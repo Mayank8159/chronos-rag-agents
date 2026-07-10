@@ -33,3 +33,7 @@ INITIAL_METRICS = {"hunger": 20, "fatigue": 20, "stress": 20}
 AGENT_NAMES = ["Eldrin (Blacksmith)", "Lyra (Alchemist)"]
 
 THRESHOLD_BREACH = 80
+
+# Unity Netcode-compatible schema version for WebSocket message serialization
+# Corresponds to [System.Serializable] classes: GameStateMessage → GameStateData → AgentMetrics
+UNITY_SCHEMA_VERSION = "1.0"

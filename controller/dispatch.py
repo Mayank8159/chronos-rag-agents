@@ -1,8 +1,8 @@
 import datetime
 import streamlit as st
 from copy import deepcopy
-from model.constants import ACTION_EFFECTS, QUERIES
-from model.agent import apply_effects
+from model.constants import ACTION_EFFECTS, QUERIES, UNITY_SCHEMA_VERSION
+from model.agent import apply_effects, is_breached
 
 
 def _build_rag_payload(action, agent_name):
@@ -11,7 +11,11 @@ def _build_rag_payload(action, agent_name):
     return {
         "timestamp": datetime.datetime.utcnow().isoformat() + "Z",
         "operation": "search",
-        "payload": q,
+        "collection": q.get("collection"),
+        "query": q.get("query"),
+        "filter": q.get("filter"),
+        "top_k": q.get("top_k"),
+        "threshold": q.get("threshold"),
         "metadata": {"source": "chronos-rag-agents", "version": "1.0.0"},
     }
 
@@ -19,14 +23,17 @@ def _build_rag_payload(action, agent_name):
 def _build_ws_payload(action, agent_name, metrics):
     channel_id = agent_name.lower().replace(" ", "_").replace("(", "").replace(")", "")
     return {
+        "messageType": "GameStateSync",
         "timestamp": datetime.datetime.utcnow().isoformat() + "Z",
-        "event": "game_state.sync",
         "channel": f"agent.{channel_id}",
-        "payload": {
+        "senderId": "chronos-server",
+        "data": {
             "action": action,
-            "agent": agent_name,
-            "metrics_snapshot": metrics,
-            "client_engine": "Unity/Three.js",
+            "agentName": agent_name,
+            "metrics": dict(metrics),
+            "breachDetected": is_breached(metrics),
+            "clientEngine": "Unity",
+            "schemaVersion": UNITY_SCHEMA_VERSION,
         },
     }
 
