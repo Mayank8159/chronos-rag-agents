@@ -61,23 +61,7 @@ A **Time Step Acceleration** slider (1×–10×) amplifies metric changes, simul
 
 ## Architecture
 
-### MVC Layer Breakdown
 
-```
-┌─────────────────────────────────────────────────────┐
-│                     app.py                          │
-│            Entry Point · Layout Assembly            │
-├─────────────────────────────────────────────────────┤
-│   ┌──────────┐    ┌──────────┐    ┌──────────┐     │
-│   │  VIEW/   │───▶│CONTROLLER│───▶│  MODEL/  │     │
-│   │ Streamlit│    │dispatch  │    │agent.py  │     │
-│   │ UI       │    │.py       │    │constants │     │
-│   └──────────┘    └──────────┘    │.py       │     │
-│         ▲                        │session.py│     │
-│         │                        └──────────┘     │
-│         └──────────────────────────────────────────┘
-│            Streamlit re-render on state change        │
-└─────────────────────────────────────────────────────┘
 ```
 
 ### System Diagram
