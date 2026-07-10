@@ -45,7 +45,7 @@ chronos-rag-agents/
 ```mermaid
 flowchart TD
     A[User selects Agent & Action] --> B[Adjust Time Step Acceleration]
-    B --> C[Click "Dispatch WebSocket Event Payload"]
+    B --> C["Click 'Dispatch WebSocket Event Payload'"]
     C --> D[controller/dispatch.py]
     D --> E[model/agent.py: apply_effects]
     E --> F{Any metric > 80?}
