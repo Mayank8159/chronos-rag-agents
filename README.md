@@ -56,12 +56,37 @@ A **Time Step Acceleration** slider (1×–10×) amplifies metric changes, simul
 | **Game Integration** | Unity Netcode-ready WebSocket messages, `JsonUtility`-compatible serialization |
 | **Cloud / DevOps** | AWS Lambda outbox pattern, API Gateway routing, Render deployment |
 | **UI / UX** | Real-time dashboard, metric visualization, interactive controls with Streamlit |
-
 ---
 
 ## Architecture
 
+### MVC Layer Breakdown
 
+The project follows strict MVC separation with three layers:
+
+| Layer | Directory | Responsibility |
+|-------|-----------|----------------|
+| **Model** | `model/` | Business logic, data structures, state initialization |
+| **View** | `view/` | All UI rendering via Streamlit components |
+| **Controller** | `controller/` | Orchestration of data flow between model and view |
+
+
+
+```
+┌─────────────────────────────────────────────────────┐
+│                     app.py                          │
+│            Entry Point · Layout Assembly            │
+├─────────────────────────────────────────────────────┤
+│   ┌──────────┐    ┌──────────┐    ┌──────────┐     │
+│   │  VIEW/   │───▶│CONTROLLER│───▶│  MODEL/  │     │
+│   │ Streamlit│    │dispatch  │    │agent.py  │     │
+│   │ UI       │    │.py       │    │constants │     │
+│   └──────────┘    └──────────┘    │.py       │     │
+│         ▲                        │session.py│     │
+│         │                        └──────────┘     │
+│         └──────────────────────────────────────────┘
+│            Streamlit re-render on state change        │
+└─────────────────────────────────────────────────────┘
 ```
 
 ### System Diagram
